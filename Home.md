@@ -38,7 +38,12 @@ You provide the **implementation**:
 ```go
 package main
 
-import pb "code.justin.tv/example/helloworld"
+import (
+  "context"
+  "net/http"
+
+  pb "github.com/twitchtv/example/helloworld"
+)
 
 type HelloWorldServer struct {}
 
