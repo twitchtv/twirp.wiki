@@ -49,7 +49,7 @@ NoError            | ""                    | 200 OK
 
 The most common ErrorCodes are probably `InvalidArgument`, `NotFound` and `Internal`.
 
-Documentation for each ErrorCode is in [the godoc page](https://godoc.internal.justin.tv/code.justin.tv/common/twirp#ErrorCode).
+Documentation for each ErrorCode is in [the godoc page](https://godoc.org/github.com/twitchtv/twirp#ErrorCode).
 
 ### Metadata
 
