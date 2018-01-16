@@ -2,8 +2,6 @@
 
 Twirp allows you to easily create Go RPC services and clients.
 
-![overview_diagram.png](https://github.com/twitchtv/twirp/blob/master/overview_diagram.png)
-
 To make a Twirp service:
 
   1. Define your service in a **Proto** file.
