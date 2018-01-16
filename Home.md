@@ -48,7 +48,7 @@ func (s *HelloWorldServer) Hello(ctx context.Context, req *pb.HelloReq) (hat *pb
 
 // Run the implementation in a local server
 func main() {
-    twirpHandler := pb.NewHelloWorldServer(&HelloWorldServer{}, nil, nil)
+    twirpHandler := pb.NewHelloWorldServer(&HelloWorldServer{}, nil)
     // You can use any mux you like - NewHelloWorldServer gives you an http.Handler.
     mux := http.NewServeMux()
     // The generated code includes a const, <ServiceName>PathPrefix, which
