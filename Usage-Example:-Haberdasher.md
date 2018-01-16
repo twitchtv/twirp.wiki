@@ -82,8 +82,9 @@ For example, the implementation could go in `internal/haberdasherserver/server.g
 package haberdasherserver
 
 import (
+    "context"
     "math/rand"
-    "golang.org/x/net/context"
+
     "github.com/twitchtv/twirp"
     pb "github.com/twitchtv/twirpexample/rpc/haberdasher"
 )
@@ -105,14 +106,14 @@ func (s *Server) MakeHat(ctx context.Context, size *pb.Size) (hat *pb.Hat, error
 
 Then, to serve it over HTTP, use the auto-generated server constructor `New{{Service}}Server`. For Haberdasher this is:
 ```go
-func NewHaberdasherServer(svc Haberdasher, hooks *twirp.ServerHooks, ctxSrc ContextSource) http.Handler
+func NewHaberdasherServer(svc Haberdasher, hooks *twirp.ServerHooks) http.Handler
 ```
 
 This constructor wraps your interface implementation as an `http.Handler`, so you can start serving requests:
 
 ```go
 server := &haberdasherserver.Server{} // implements Haberdasher interface
-twirpHandler := haberdasher.NewHaberdasherServer(server, nil, nil)
+twirpHandler := haberdasher.NewHaberdasherServer(server, nil)
 
 http.ListenAndServe(":8080", twirpHandler)
 ```
@@ -121,7 +122,7 @@ You can also serve it on a **mux** of any type, for example on a `goji.Mux`:
 
 ```go
 server := &haberdasherserver.Server{} // implements Haberdasher interface
-twirpHandler := haberdasher.NewHaberdasherServer(server, nil, nil)
+twirpHandler := haberdasher.NewHaberdasherServer(server, nil)
 
 mux := goji.NewMux()
 mux.Handle(pat.Post(haberdasher.NewHaberdasherPathPrefix+"*"), twirpHandler)
