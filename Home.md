@@ -27,7 +27,7 @@ message HelloResp {
 }
 ```
 
-From which Twirp can auto-generate this **interface** (running the `proto` command):
+From which Twirp can auto-generate this **interface** (running the `protoc` command):
 ```go
 type HelloWorld interface {
     Hello(context.Context, *HelloReq) (*HelloResp, error)
