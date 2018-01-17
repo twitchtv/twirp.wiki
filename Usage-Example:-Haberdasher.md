@@ -150,9 +150,9 @@ To use the `Haberdasher` service from another Go project, just import the auto-g
 ```go
 client := haberdasher.NewHaberdasherProtobufClient("http://localhost:8000", &http.Client{})
 
-hat, err = client.MakeHat(context.Background(), &example.Size{Inches: 12})
+hat, err := client.MakeHat(context.Background(), &example.Size{Inches: 12})
 if err != nil {
-    if twerr, ok := err.(twirp.Error) {
+    if twerr, ok := err.(twirp.Error); ok {
         switch twerr.Code() {
         case twirp.InvalidArgument:
             fmt.Println("Oh no "+twirp.Msg())
