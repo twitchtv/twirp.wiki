@@ -11,7 +11,7 @@ To make a Twirp service:
 For example, a HelloWorld **Proto** file:
 ```protobuf
 syntax = "proto3";
-package code.justin.tv.example.helloworld;
+package twitch.twirp.example.helloworld;
 option go_package = "helloworld";
 
 service HelloWorld {
@@ -30,7 +30,7 @@ message HelloResp {
 From which Twirp can auto-generate this **interface** (running the `protoc` command):
 ```go
 type HelloWorld interface {
-    Hello(context.Context, *HelloReq) (*HelloResp, error)
+	Hello(context.Context, *HelloReq) (*HelloResp, error)
 }
 ```
 
@@ -39,27 +39,27 @@ You provide the **implementation**:
 package main
 
 import (
-  "context"
-  "net/http"
+	"context"
+	"net/http"
 
-  pb "github.com/twitchtv/example/helloworld"
+	pb "github.com/twitchtv/twirp-example/rpc/helloworld"
 )
 
-type HelloWorldServer struct {}
+type HelloWorldServer struct{}
 
-func (s *HelloWorldServer) Hello(ctx context.Context, req *pb.HelloReq) (hat *pb.HelloResp, error) {
-    return &pb.HelloResp{Text: "Hello "+req.Subject}, nil
+func (s *HelloWorldServer) Hello(ctx context.Context, req *pb.HelloReq) (*pb.HelloResp, error) {
+	return &pb.HelloResp{Text: "Hello " + req.Subject}, nil
 }
 
 // Run the implementation in a local server
 func main() {
-    twirpHandler := pb.NewHelloWorldServer(&HelloWorldServer{}, nil)
-    // You can use any mux you like - NewHelloWorldServer gives you an http.Handler.
-    mux := http.NewServeMux()
-    // The generated code includes a const, <ServiceName>PathPrefix, which
-    // can be used to mount your service on a mux.
-    mux.Handle(pb.HelloWorldPathPrefix, twirpHandler)
-    http.ListenAndServe(":8080", mux)
+	twirpHandler := pb.NewHelloWorldServer(&HelloWorldServer{}, nil)
+	// You can use any mux you like - NewHelloWorldServer gives you an http.Handler.
+	mux := http.NewServeMux()
+	// The generated code includes a const, <ServiceName>PathPrefix, which
+	// can be used to mount your service on a mux.
+	mux.Handle(pb.HelloWorldPathPrefix, twirpHandler)
+	http.ListenAndServe(":8080", mux)
 }
 ```
 
