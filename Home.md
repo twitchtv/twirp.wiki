@@ -65,11 +65,23 @@ func main() {
 
 And voila! Now you can just use the auto-generated **Client** to make remote calls to your new service:
 ```go
-client := pb.NewHelloWorldProtobufClient("http://localhost:8000", &http.Client{})
+package main
 
-resp, err = client.Hello(context.Background(), &pb.HelloReq{Subject: "World"})
-if err != nil {
-    fmt.Println(resp.Text) // prints "Hello World"
+import (
+	"context"
+	"fmt"
+	"net/http"
+
+	pb "github.com/twitchtv/twirp-example/rpc/helloworld"
+)
+
+func main() {
+	client := pb.NewHelloWorldProtobufClient("http://localhost:8000", &http.Client{})
+
+	resp, err := client.Hello(context.Background(), &pb.HelloReq{Subject: "World"})
+	if err != nil {
+		fmt.Println(resp.Text) // prints "Hello World"
+	}
 }
 ```
 
