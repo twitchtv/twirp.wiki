@@ -2,7 +2,7 @@
 
 Let's skip Hello World, we'll make a `Haberdasher` service instead.
 
-The `Haberdasher` service makes hats. It has only one RPC method `MakeHat` to make a new hat of a particular size.
+The `Haberdasher` service makes hats. It has only one RPC method, `MakeHat`, which makes a new hat of a particular size.
 
 ### Protobuf Service Definition
 
