@@ -4,7 +4,7 @@ Twirp clients always return errors that can be casted to `twirp.Error`.
 
 Twirp server implementations can return regular errors, but if they do, they will be wrapped with `twirp.InternalErrorWith(err)`, so they are also `twirp.Error` values when received by the clients.
 
-Don't be afraid to check the source code for details, it is pretty straight forward: https://github.comm/twitchtv/twirp/blob/master/errors.go
+Don't be afraid to check the source code for details, it is pretty straight forward: https://github.com/twitchtv/twirp/blob/master/errors.go
 
 ### twirp.Error interface
 
